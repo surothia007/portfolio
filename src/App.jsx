@@ -3,7 +3,7 @@ import {
   Code2, Cloud, GitBranch, Award, Trophy,
   Send, Mail, ChevronDown, ChevronUp, CheckCircle2,
   ArrowRight, MapPin, Menu, X, Shield, ShieldCheck,
-  Lock, GraduationCap
+  Lock, GraduationCap, ExternalLink
 } from 'lucide-react';
 import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
 
@@ -183,9 +183,21 @@ const PROJECTS = [
 ];
 
 const CERTIFICATIONS = [
-  { title: 'Microsoft Certified: Cloud and AI Security Engineer Associate (SC-500, AZ-500)', issuer: 'Microsoft · 2026' },
-  { title: 'Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)', issuer: 'Microsoft · 2026' },
-  { title: 'GitHub Copilot (GH-300)', issuer: 'GitHub · 2026' },
+  {
+    title: 'Microsoft Certified: Cloud and AI Security Engineer Associate (SC-500, AZ-500)',
+    issuer: 'Microsoft · 2026',
+    url: 'https://learn.microsoft.com/api/credentials/share/en-in/ASHUTOSHSUROTHIA-7063/A622E97CB626B918?sharingId=9F73E5313B0D5AB7',
+  },
+  {
+    title: 'Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)',
+    issuer: 'Microsoft · 2026',
+    url: 'https://learn.microsoft.com/api/credentials/share/en-in/ASHUTOSHSUROTHIA-7063/61374E36A73392A4?sharingId=9F73E5313B0D5AB7',
+  },
+  {
+    title: 'GitHub Copilot (GH-300)',
+    issuer: 'GitHub · 2026',
+    url: 'https://learn.microsoft.com/api/credentials/share/en-in/ASHUTOSHSUROTHIA-7063/D4DE485728D701D8?sharingId=9F73E5313B0D5AB7',
+  },
   { title: 'AWS Certified Developer', issuer: 'Amazon Web Services' },
   { title: 'CI/CD using AWS & GCP', issuer: 'Microsoft GitHub' },
   { title: 'Agile & Jira Fundamentals', issuer: 'Atlassian' },
@@ -1076,7 +1088,21 @@ export default function Portfolio() {
           gap: 12px;
           align-items: flex-start;
           width: 100%;
+          transition: border-color 0.18s ease, transform 0.18s ease;
         }
+        a.cert-card:hover { border-color: var(--accent-mint); transform: translateY(-2px); }
+        .cert-body { display: flex; flex-direction: column; flex: 1; height: 100%; }
+        .cert-link-cue {
+          margin-top: auto;
+          padding-top: 10px;
+          font-family: var(--font-mono);
+          font-size: 11.5px;
+          color: var(--accent-mint);
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+        }
+        a.cert-card:hover .cert-link-cue { color: var(--accent-amber); }
         .item-icon {
           width: 32px;
           height: 32px;
@@ -1457,17 +1483,39 @@ export default function Portfolio() {
             </div>
           </Reveal>
           <div className="certs-grid">
-            {CERTIFICATIONS.map((c, i) => (
-              <Reveal key={c.title} delay={(i % 3) * 60} className="stretch-reveal">
-                <div className="cert-card">
+            {CERTIFICATIONS.map((c, i) => {
+              const content = (
+                <>
                   <div className="item-icon mint"><ShieldCheck size={16} /></div>
-                  <div>
+                  <div className="cert-body">
                     <div className="item-title">{c.title}</div>
                     {c.issuer && <div className="item-meta">{c.issuer}</div>}
+                    {c.url && (
+                      <span className="cert-link-cue">
+                        View credential <ExternalLink size={11} />
+                      </span>
+                    )}
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                </>
+              );
+              return (
+                <Reveal key={c.title} delay={(i % 3) * 60} className="stretch-reveal">
+                  {c.url ? (
+                    <a
+                      className="cert-card"
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${c.title} credential`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div className="cert-card">{content}</div>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
 
           <div className="credentials-pair">
