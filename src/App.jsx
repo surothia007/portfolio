@@ -1,115 +1,161 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Terminal, Code2, Cloud, Users2, GitBranch, Award, Trophy,
+  Code2, Cloud, GitBranch, Award, Trophy,
   Send, Mail, ChevronDown, ChevronUp, CheckCircle2,
-  ArrowRight, Layers, MapPin, Menu, X, Sparkles, Shield
+  ArrowRight, MapPin, Menu, X, Shield, ShieldCheck,
+  Lock, GraduationCap
 } from 'lucide-react';
 import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
 
 /* ---------------------------------------------------------
-   DATA — Core Engineering + DevSecOps & AI Focus
+   DATA — Cybersecurity, AppSec, DevSecOps & Cloud Security
 --------------------------------------------------------- */
 
 const NAME = 'Ashutosh Surothia';
 const LOCATION = 'Pune, India';
+const EMAIL = 'surothia.ashutosh@gmail.com';
+const LINKEDIN_URL = 'https://linkedin.com/in/ashutosh-surothia';
+const GITHUB_URL = 'https://github.com/surothia007';
 
 const ROLES = [
+  'Cybersecurity Engineer | AppSec | DevSecOps | Cloud Security',
+  'Cloud Security Professional',
+  'Cybersecurity Consultant',
   'Software Engineer',
-  'Cloud DevSecOps Advocate',
-  'GenAI Integration Specialist',
-  '2x Hackathon Winner',
 ];
 
 const BOOT_LINES = [
   '$ whoami',
-  `> ${NAME} — Software Engineer`,
+  `> ${NAME} — Cybersecurity Engineer`,
   '$ cat current_role.log',
-  '> Software Engineer @ Ernst & Young',
-  '$ ./init_portfolio.sh --mode=core_engineering',
-  '> Mounting Secure Microservices, Cloud Infrastructure, GenAI ... done',
+  '> Cybersecurity Engineer @ Ernst & Young (EY)',
+  '$ ./init_portfolio.sh --mode=appsec_devsecops',
+  '> Mounting API Security, Cloud Hardening, SIEM/XDR, GenAI Isolation ... done',
   '> Status: READY',
 ];
 
+const SUMMARY =
+  'Cybersecurity Engineer with 3+ years of experience securing financial services and insurance systems. Secured 130+ REST APIs with JWT, IAM policies and encryption, and built SIEM/XDR detection and threat-hunting workflows in Splunk, ArcSight and Cisco XDR. Applies network-aware security controls, cloud hardening with Terraform and Ansible, and identity-based data isolation for generative AI pipelines under GDPR and PCI DSS.';
+
 const STATS = [
-  { value: '3.5+', label: 'Years Experience' },
-  { value: '15%', label: 'Processing Efficiency Gained' },
-  { value: '5,000+', label: 'Users Supported' },
-  { value: '2', label: 'Hackathons Won' },
+  { value: '3+', label: 'Years Experience' },
+  { value: '130+', label: 'REST APIs Secured' },
+  { value: '$300K/yr', label: 'Est. Cloud Savings' },
+  { value: '95%', label: 'Automated Test Coverage' },
 ];
 
-const SKILL_CATEGORIES = [
-  { id: 'all', label: 'All', icon: Layers },
-  { id: 'languages', label: 'Languages', icon: Code2 },
-  { id: 'backend', label: 'Backend & Architecture', icon: GitBranch },
-  { id: 'cloud', label: 'Cloud & DevSecOps', icon: Cloud },
-  { id: 'security', label: 'Cybersecurity', icon: Shield },
-  { id: 'genai', label: 'Gen AI', icon: Sparkles },
-];
+const COMPLIANCE_STANDARDS = ['PCI DSS', 'GDPR', 'HIPAA'];
 
-const SKILLS = [
-  // Languages
-  { name: 'Java', cat: 'languages' },
-  { name: 'JavaScript / TypeScript', cat: 'languages' },
-  { name: 'SQL', cat: 'languages' },
-  { name: 'HTML5 & CSS3', cat: 'languages' },
-  // Backend & Architecture
-  { name: 'Spring Boot', cat: 'backend' },
-  { name: 'Microservices Architecture', cat: 'backend' },
-  { name: 'REST APIs', cat: 'backend' },
-  { name: 'Hibernate ORM', cat: 'backend' },
-  { name: 'System Design', cat: 'backend' },
-  { name: 'ReactJS & Angular', cat: 'backend' },
-  // Cloud & DevSecOps
-  { name: 'AWS', cat: 'cloud' },
-  { name: 'GCP & Azure', cat: 'cloud' },
-  { name: 'Docker & Kubernetes', cat: 'cloud' },
-  { name: 'CI/CD Pipelines', cat: 'cloud' },
-  { name: 'Jenkins & GitLab', cat: 'cloud' },
-  { name: 'GitHub Actions', cat: 'cloud' },
-  // Cybersecurity (Core Engineering Focus)
-  { name: 'Secure Code Practices', cat: 'security' },
-  { name: 'Spring Security', cat: 'security' },
-  { name: 'JWT & OAuth Authentication', cat: 'security' },
-  { name: 'SAST / DevSecOps Integration', cat: 'security' },
-  { name: 'Enterprise Security Standards', cat: 'security' },
-  // Gen AI
-  { name: 'Generative AI', cat: 'genai' },
-  { name: 'LLM Integration', cat: 'genai' },
-  { name: 'Prompt Engineering', cat: 'genai' },
-  { name: 'RAG Pipelines', cat: 'genai' },
-  { name: 'AI Tools (Copilot, Claude)', cat: 'genai' },
+const SKILL_DOMAINS = [
+  {
+    id: 'siem',
+    label: 'SIEM, Detection & IR',
+    icon: Shield,
+    skills: [
+      'Vulnerability management',
+      'Alert triage',
+      'SIEM',
+      'Splunk',
+      'ArcSight',
+      'Cisco XDR',
+      'QRadar',
+      'EDR/XDR',
+      'IDS/IPS',
+      'Qualys',
+    ],
+  },
+  {
+    id: 'appsec',
+    label: 'AppSec & Identity',
+    icon: Lock,
+    skills: [
+      'Secure design reviews',
+      'Secure SDLC',
+      'Secure code review',
+      'API security',
+      'Spring Security',
+      'Role-based access control (RBAC)',
+      'JWT',
+      'IAM',
+      'SAST',
+      'DAST',
+      'SCA',
+    ],
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud, IaC & Hardening',
+    icon: Cloud,
+    skills: [
+      'Infrastructure as code (IaC)',
+      'Terraform',
+      'Ansible',
+      'Linux hardening',
+      'AWS',
+      'Azure',
+      'GCP',
+      'CI/CD',
+    ],
+  },
+  {
+    id: 'eng',
+    label: 'Engineering & AI Security',
+    icon: Code2,
+    skills: [
+      'Python',
+      'SQL',
+      'Automated testing',
+      'Java',
+      'Spring Boot',
+      'RAG & Vector DB Isolation',
+      'PCI DSS',
+      'GDPR',
+      'HIPAA',
+    ],
+  },
 ];
 
 const EXPERIENCE = [
   {
     id: 'ey',
-    role: 'Software Engineer',
+    role: 'Cybersecurity Engineer',
     company: 'Ernst & Young (EY)',
     location: 'Pune',
-    period: 'Jan 2026 — Present',
+    period: 'January 2026 - Present',
     branch: 'main',
+    impact: [
+      '+15% RAG Efficiency · -10% Latency',
+      '-20% Cloud Deployment Cycles',
+      '$300,000/yr Est. Cloud Savings',
+    ],
     bullets: [
-      'Spearheaded the design and implementation of secure Java financial solutions, improving processing efficiency by 15% and supporting critical client-facing systems.',
-      'Streamlined development and deployment cycles by integrating Cloud DevSecOps practices, Docker, and secure CI/CD pipelines into the enterprise architecture.',
-      'Leveraged GenAI integration and intelligent orchestration tools to optimize backend workflows and accelerate feature delivery.',
-      'Optimized codebases through rigorous security testing and refactoring, reducing system latency by 10% and enhancing performance for 5,000+ users.',
-      'Ensured strict adherence to enterprise architecture, data privacy, and security standards through active participation in technical design reviews.',
+      'Designed identity-based retrieval and vector database isolation for generative AI pipelines under PCI DSS and GDPR, protecting sensitive data accessed by AI retrieval-augmented generation (RAG) workflows; improved processing efficiency by 15% and reduced latency by 10%.',
+      'Hardened microservices across AWS, Azure and Google Cloud (GCP) with Terraform and Ansible, enforcing encryption of service-to-service traffic and reducing deployment cycles by 20%.',
+      'Hunted for threats and investigated alerts across SIEM, EDR/XDR and network intrusion detection and prevention systems (IDS/IPS), supporting incident response from detection through containment.',
+      'Built Python playbooks in Cisco XDR to automate containment steps during incident response, validating outputs before acting on them.',
+      'Redesigned legacy modules to reduce cloud usage by 12%, saving an estimated $300,000 per year.',
     ],
   },
   {
     id: 'tcs',
-    role: 'Java Developer',
+    role: 'Systems Engineer',
     company: 'Tata Consultancy Services (TCS)',
     location: 'Pune',
-    period: 'May 2023 — Jan 2026',
+    period: 'May 2023 - January 2026',
     branch: 'release/tcs',
+    impact: [
+      '130+ REST APIs Secured',
+      '+25% Release Efficiency (Zero Downtime)',
+      '95% Automated Test Coverage',
+    ],
     bullets: [
-      'Engineered robust Java-based backend solutions, driving a 15% increase in application performance for enterprise clients while maintaining strict security protocols.',
-      'Orchestrated seamless, secure third-party API integrations for enterprise platforms, boosting functionality and data accuracy by 20%.',
-      'Optimized critical backend processes, reducing system latency by 20% and significantly enhancing user experience under high concurrency.',
-      'Supported application modernization by integrating new technologies, improving architectures, and proactively reducing technical debt.',
-      'Refactored existing codebases and implemented best practices, improving code maintainability by 10% and decreasing bug resolution time.',
-      'Collaborated with a 5-engineer cross-functional team to deliver scalable software modules, consistently meeting project deadlines and budgets.',
+      'Secured 130+ REST APIs handling insurance data with JWT authentication, identity and access management (IAM) policies, and encryption in transit and at rest.',
+      'Integrated static and dynamic application security testing (SAST and DAST) and software composition analysis (SCA) into CI/CD pipelines as part of a secure SDLC, improving release efficiency by 25% while maintaining zero downtime.',
+      'Remediated vulnerabilities identified by Qualys vulnerability scans, prioritizing by risk, and cut application save and load times by 30%.',
+      'Centralized application logging, audit trails and exception handling in Splunk and ArcSight so teams could trace failures and gather evidence for compliance reviews.',
+      'Defined security requirements for 20+ microservices to protect customer data under HIPAA and GDPR, including secure design reviews.',
+      'Mentored junior engineers on secure code review and test design, helping the team reach 95% automated test coverage.',
+      'Implemented role-based access controls for Linux production environments, standardizing privileged account provisioning and reducing unauthorized access risk across insurance application teams.',
     ],
   },
 ];
@@ -136,20 +182,34 @@ const PROJECTS = [
 ];
 
 const CERTIFICATIONS = [
+  { title: 'Microsoft Certified: Cloud and AI Security Engineer Associate (SC-500, AZ-500)', issuer: 'Microsoft · 2026' },
+  { title: 'Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)', issuer: 'Microsoft · 2026' },
+  { title: 'GitHub Copilot (GH-300)', issuer: 'GitHub · 2026' },
   { title: 'AWS Certified Developer', issuer: 'Amazon Web Services' },
   { title: 'CI/CD using AWS & GCP', issuer: 'Microsoft GitHub' },
   { title: 'Agile & Jira Fundamentals', issuer: 'Atlassian' },
   { title: 'MySQL & BFSI Domain Certification', issuer: '' },
-  { title: 'GitHub Copilot Professional GH-300', issuer: 'Microsoft' },
   { title: 'AI Engineering Badge', issuer: 'EY' },
   { title: 'Cybersecurity Badge', issuer: 'EY' },
 ];
+
+const AWARDS = [
+  { tag: 'First Place', title: 'First place, TCS Secure Coding Challenge', meta: 'TCS · 2025', icon: Trophy },
+  { tag: 'Third Place', title: 'Third place, Agent to Model Tuning and Training', meta: '', icon: Award },
+];
+
+const EDUCATION = {
+  degree: 'Bachelor of Engineering',
+  school: 'Padmashree Dr. D. Y. Patil Institute of Technology',
+  meta: 'Pune, India · 2022',
+  score: 'CGPA: 7.97 / 10',
+};
 
 const NAV_ITEMS = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'certifications', label: 'Certifications' },
+  { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -157,7 +217,7 @@ const NAV_ITEMS = [
    HOOKS
 --------------------------------------------------------- */
 
-function useBootSequence(lines, speed = 26, lineDelay = 320) {
+function useBootSequence(lines, speed = 22, lineDelay = 260) {
   const [renderedLines, setRenderedLines] = useState([]);
   const [typingIndex, setTypingIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
@@ -185,8 +245,8 @@ function useBootSequence(lines, speed = 26, lineDelay = 320) {
   return { renderedLines, currentPartial, done };
 }
 
-function useTypewriterLoop(words, { typeSpeed = 65, deleteSpeed = 35, pause = 1500 } = {}) {
-  const [text, setText] = useState('');
+function useTypewriterLoop(words, { typeSpeed = 55, deleteSpeed = 30, pause = 1800 } = {}) {
+  const [text, setText] = useState(words[0] || '');
   const [wordIndex, setWordIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
@@ -223,7 +283,7 @@ function Reveal({ children, className = '', delay = 0 }) {
           obs.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -245,51 +305,80 @@ const scrollTo = (id) => {
 };
 
 /* ---------------------------------------------------------
-   ISOLATED HERO COMPONENT 
+   ISOLATED HERO COMPONENT
 --------------------------------------------------------- */
 
 function HeroSection() {
   const { renderedLines, currentPartial, done } = useBootSequence(BOOT_LINES);
-  const roleText = useTypewriterLoop(done ? ROLES : ['']);
+  const roleText = useTypewriterLoop(ROLES);
 
   return (
     <header className="hero">
-      <div className="hero-inner">
-        <div className="eyebrow"><span className="pulse-dot" />System Online</div>
-
-        <div className="terminal">
-          <div className="terminal-header">
-            <span className="terminal-dot red" />
-            <span className="terminal-dot amber" />
-            <span className="terminal-dot green" />
-            <span className="terminal-title">portfolio.sh</span>
+      <div className="container">
+        <div className="hero-split">
+          <div>
+            <div className="eyebrow"><span className="pulse-dot" />System Online</div>
+            <h1 className="hero-name">{NAME}</h1>
+            <div className="hero-role" aria-live="polite">
+              <span>{roleText}</span>
+              <span className="cursor" aria-hidden="true" />
+            </div>
+            <p className="hero-sub">{SUMMARY}</p>
+            <div className="hero-cta">
+              <button className="btn btn-primary" onClick={() => scrollTo('experience')}>
+                Inspect Deploy Log <ArrowRight size={14} />
+              </button>
+              <button className="btn btn-ghost" onClick={() => scrollTo('contact')}>
+                Get in Touch
+              </button>
+            </div>
           </div>
-          <div className="terminal-body">
-            {renderedLines.map((line, i) => (
-              <div key={i} className={`term-line ${line.startsWith('$') ? 'cmd' : 'out'}`}>{line}</div>
-            ))}
-            {!done && (
-              <div className={`term-line ${currentPartial.startsWith('$') ? 'cmd' : 'out'}`}>
-                {currentPartial}<span className="cursor" />
+
+          <div className="terminal">
+            <div className="terminal-header">
+              <div className="terminal-dots">
+                <span className="terminal-dot red" />
+                <span className="terminal-dot amber" />
+                <span className="terminal-dot green" />
+                <span className="terminal-title">portfolio.sh</span>
               </div>
-            )}
+              <span className="terminal-badge">appsec_devsecops</span>
+            </div>
+            <div className="terminal-body">
+              {renderedLines.map((line, i) => (
+                <div key={i} className={`term-line ${line.startsWith('$') ? 'cmd' : 'out'}`}>
+                  {line}
+                </div>
+              ))}
+              {!done && (
+                <div className={`term-line ${currentPartial.startsWith('$') ? 'cmd' : 'out'}`}>
+                  {currentPartial}
+                  <span className="cursor" aria-hidden="true" />
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        <h1 className="hero-headline">
-          Building secure, highly-concurrent enterprise systems.
-        </h1>
-        <div className="hero-role">{done ? roleText : ''}<span className="cursor" /></div>
-        <p className="hero-sub" style={{ marginTop: 18 }}>
-          Software Engineer specializing in robust Java microservices, Cloud DevSecOps, and GenAI integration — ensuring scale without compromising security.
-        </p>
-        <div className="hero-cta">
-          <button className="btn btn-primary" onClick={() => scrollTo('experience')}>
-            View Experience <ArrowRight size={14} />
-          </button>
-          <button className="btn btn-ghost" onClick={() => scrollTo('contact')}>
-            Get in Touch
-          </button>
+        <div className="telemetry-strip">
+          {STATS.map((s, i) => (
+            <Reveal key={s.label} delay={i * 70} className="telemetry-reveal">
+              <div className="kpi-tile">
+                <div className="kpi-value">{s.value}</div>
+                <div className="kpi-label">{s.label}</div>
+              </div>
+            </Reveal>
+          ))}
+          <Reveal delay={280} className="telemetry-reveal compliance-reveal">
+            <div className="compliance-tile">
+              <div className="compliance-heading">Regulatory &amp; Standards</div>
+              <div className="compliance-tags">
+                {COMPLIANCE_STANDARDS.map((std) => (
+                  <span key={std} className="compliance-tag">{std}</span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </header>
@@ -302,7 +391,7 @@ function HeroSection() {
 
 export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState('all');
-  const [expanded, setExpanded] = useState(new Set());
+  const [collapsed, setCollapsed] = useState(new Set());
   const [mobileOpen, setMobileOpen] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitState, setSubmitState] = useState('idle');
@@ -349,10 +438,11 @@ export default function Portfolio() {
     }
   }, []);
 
-  const toggleExpand = (id) => {
-    setExpanded((prev) => {
+  const toggleCollapse = (id) => {
+    setCollapsed((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   };
@@ -362,26 +452,29 @@ export default function Portfolio() {
     scrollTo(id);
   };
 
-  const filteredSkills = activeFilter === 'all' ? SKILLS : SKILLS.filter((s) => s.cat === activeFilter);
+  const filteredDomains =
+    activeFilter === 'all'
+      ? SKILL_DOMAINS
+      : SKILL_DOMAINS.filter((d) => d.id === activeFilter);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
     setSubmitState('deploying');
     try {
-      const response = await fetch('https://formsubmit.co/ajax/iamashu619@gmail.com', {
+      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: form.name,
           email: form.email,
           message: form.message,
           _subject: `New Portfolio Message from ${form.name}`,
-          _template: 'box' 
-        })
+          _template: 'box',
+        }),
       });
       if (response.ok) {
         setSubmitState('done');
@@ -389,7 +482,7 @@ export default function Portfolio() {
       } else {
         setSubmitState('error');
       }
-    } catch (err) {
+    } catch {
       setSubmitState('error');
     }
   };
@@ -397,15 +490,6 @@ export default function Portfolio() {
   return (
     <div className="portfolio-root">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-        
-        body, html {
-          margin: 0;
-          padding: 0;
-          width: 100%;
-          overflow-x: hidden; 
-        }
-          
         .portfolio-root {
           --bg: #10132A;
           --bg-panel: #171B3A;
@@ -413,8 +497,9 @@ export default function Portfolio() {
           --border: #2B3160;
           --text-primary: #F1F0EC;
           --text-secondary: #A6ACD6;
-          --text-muted: #6C72A0;
+          --text-muted: #8E95C2;
           --accent-amber: #F5A623;
+          --accent-amber-hover: #FFB946;
           --accent-mint: #4ECDC4;
           --accent-coral: #FF6B6B;
 
@@ -428,10 +513,12 @@ export default function Portfolio() {
           line-height: 1.55;
           position: relative;
           overflow-x: hidden;
-          width: 100%; 
+          width: 100%;
+          min-height: 100vh;
+          -webkit-font-smoothing: antialiased;
         }
 
-        .portfolio-root * { box-sizing: border-box; }
+        .portfolio-root *, .portfolio-root *::before, .portfolio-root *::after { box-sizing: border-box; }
         .portfolio-root a { color: inherit; text-decoration: none; }
         .portfolio-root button { font-family: inherit; cursor: pointer; }
 
@@ -441,18 +528,18 @@ export default function Portfolio() {
           left: 50%;
           transform: translateX(-50%);
           width: 100%;
-          height: 500px;
+          max-width: 1320px;
+          height: 540px;
           background: radial-gradient(circle, rgba(245,166,35,0.10) 0%, rgba(78,205,196,0.06) 45%, transparent 70%);
           pointer-events: none;
           z-index: 0;
         }
 
-        .nav-inner, .stats-bar, .section-inner, .footer-inner {
+        .container {
           width: 100%;
-          max-width: 100%; 
-          padding-left: clamp(16px, 5vw, 60px);
-          padding-right: clamp(16px, 5vw, 60px);
+          max-width: 1240px;
           margin: 0 auto;
+          padding: 0 clamp(16px, 4vw, 36px);
         }
 
         /* NAV */
@@ -460,7 +547,7 @@ export default function Portfolio() {
           position: sticky;
           top: 0;
           z-index: 50;
-          background: rgba(16,19,42,0.85);
+          background: rgba(16,19,42,0.86);
           backdrop-filter: blur(10px);
           border-bottom: 1px solid var(--border);
         }
@@ -468,165 +555,720 @@ export default function Portfolio() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding-top: 16px;
-          padding-bottom: 16px;
+          height: 64px;
         }
-        .nav-logo { font-family: var(--font-mono); font-weight: 500; font-size: 15px; display: flex; align-items: center; gap: 8px; color: var(--text-primary); }
+        .nav-logo {
+          font-family: var(--font-mono);
+          font-weight: 600;
+          font-size: 15px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          color: var(--text-primary);
+          background: none;
+          border: none;
+          padding: 0;
+        }
+        .nav-logo .prompt { color: var(--accent-amber); }
         .nav-logo .dot { color: var(--accent-mint); }
-        .nav-links { display: flex; gap: 28px; align-items: center; }
-        .nav-link { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); transition: color 0.2s ease; background: none; border: none; }
-        .nav-link:hover { color: var(--accent-amber); }
-        .mobile-toggle { display: none; background: none; border: none; color: var(--text-primary); }
-        .mobile-menu { display: none; flex-direction: column; gap: 4px; padding: 8px 24px 18px; border-bottom: 1px solid var(--border); background: rgba(16,19,42,0.97); }
+        .nav-links { display: flex; gap: 26px; align-items: center; }
+        .nav-link {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          color: var(--text-secondary);
+          transition: color 0.18s ease;
+          background: none;
+          border: none;
+          padding: 4px 0;
+        }
+        .nav-link:hover { color: var(--accent-mint); }
+        .mobile-toggle { display: none; background: none; border: none; color: var(--text-primary); padding: 4px; }
+        .mobile-menu {
+          display: none;
+          flex-direction: column;
+          gap: 4px;
+          padding: 8px clamp(16px, 4vw, 36px) 18px;
+          border-bottom: 1px solid var(--border);
+          background: rgba(16,19,42,0.97);
+        }
         .mobile-menu.open { display: flex; }
         .mobile-menu .nav-link { text-align: left; padding: 10px 0; }
 
-        @media (max-width: 720px) {
-          .nav-links { display: none; }
-          .mobile-toggle { display: block; }
-        }
-
         /* HERO */
-        .hero { position: relative; padding: 88px 0 64px; z-index: 1; }
-        .hero-inner { 
-          width: 100%; 
-          max-width: 1400px; 
-          margin: 0 auto; 
-          text-align: center; 
-          padding-left: clamp(16px, 5vw, 60px);
-          padding-right: clamp(16px, 5vw, 60px);
+        .hero { position: relative; padding: 56px 0 48px; z-index: 1; }
+        .hero-split {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 40px;
+          align-items: center;
         }
-        .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-mint); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px; }
-        .eyebrow .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-mint); box-shadow: 0 0 0 0 rgba(78,205,196,0.6); animation: pulse 2s infinite; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(78,205,196,0.5); } 70% { box-shadow: 0 0 0 8px rgba(78,205,196,0); } 100% { box-shadow: 0 0 0 0 rgba(78,205,196,0); } }
+        .eyebrow {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--accent-mint);
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 16px;
+        }
+        .pulse-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--accent-mint);
+          box-shadow: 0 0 0 0 rgba(78,205,196,0.55);
+          animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+          0% { box-shadow: 0 0 0 0 rgba(78,205,196,0.5); }
+          70% { box-shadow: 0 0 0 8px rgba(78,205,196,0); }
+          100% { box-shadow: 0 0 0 0 rgba(78,205,196,0); }
+        }
+        .hero-name {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: clamp(34px, 4.6vw, 48px);
+          line-height: 1.08;
+          margin: 0 0 12px;
+          letter-spacing: -0.02em;
+        }
+        .hero-role {
+          font-family: var(--font-mono);
+          font-size: clamp(13px, 1.4vw, 14.5px);
+          color: var(--accent-amber);
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 18px;
+          min-height: 1.4em;
+        }
+        .cursor {
+          display: inline-block;
+          width: 8px;
+          height: 16px;
+          background: var(--accent-amber);
+          animation: blink 1s steps(1) infinite;
+          flex-shrink: 0;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        .hero-sub {
+          color: var(--text-secondary);
+          font-size: 15.5px;
+          line-height: 1.65;
+          margin: 0 0 26px;
+        }
+        .hero-cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+        .btn {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          padding: 12px 22px;
+          border-radius: 7px;
+          border: 1px solid var(--border);
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+        .btn-primary {
+          background: var(--accent-amber);
+          color: #1A1200;
+          border-color: var(--accent-amber);
+          font-weight: 600;
+        }
+        .btn-primary:hover {
+          background: var(--accent-amber-hover);
+          border-color: var(--accent-amber-hover);
+        }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+        .btn-ghost { color: var(--text-primary); background: rgba(23,27,58,0.6); }
+        .btn-ghost:hover { border-color: var(--accent-mint); color: var(--accent-mint); }
 
-        .terminal { text-align: left; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); margin-bottom: 32px; width: 100%; }
-        .terminal-header { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--bg-panel-alt); border-bottom: 1px solid var(--border); }
-        .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+        /* TERMINAL */
+        .terminal {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: 0 28px 56px -26px rgba(0,0,0,0.65);
+        }
+        .terminal-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 11px 16px;
+          background: var(--bg-panel-alt);
+          border-bottom: 1px solid var(--border);
+        }
+        .terminal-dots { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .terminal-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
         .terminal-dot.red { background: #FF6B6B; }
         .terminal-dot.amber { background: #F5A623; }
         .terminal-dot.green { background: #4ECDC4; }
-        .terminal-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-left: 6px; }
-        .terminal-body { padding: 20px 22px 24px; font-family: var(--font-mono); font-size: 13.5px; min-height: 190px; }
-        .term-line { margin-bottom: 7px; white-space: pre-wrap; word-break: break-word; }
+        .terminal-title {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--text-muted);
+          margin-left: 6px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .terminal-badge {
+          font-family: var(--font-mono);
+          font-size: 10.5px;
+          color: var(--accent-mint);
+          background: rgba(78,205,196,0.1);
+          border: 1px solid rgba(78,205,196,0.28);
+          padding: 2px 8px;
+          border-radius: 4px;
+          flex-shrink: 0;
+        }
+        .terminal-body {
+          padding: 20px 22px;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          line-height: 1.7;
+          min-height: 230px;
+        }
+        .term-line { margin-bottom: 6px; white-space: pre-wrap; word-break: break-word; }
+        .term-line:last-child { margin-bottom: 0; }
         .term-line.cmd { color: var(--text-secondary); }
         .term-line.out { color: var(--accent-mint); }
-        .cursor { display: inline-block; width: 7px; height: 15px; background: var(--accent-amber); margin-left: 3px; animation: blink 1s steps(1) infinite; vertical-align: text-bottom; }
-        @keyframes blink { 50% { opacity: 0; } }
 
-        .hero-headline { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 0 0 14px; }
-        .hero-role { font-family: var(--font-mono); color: var(--accent-amber); display: inline-block; min-height: 1.2em; }
-        .hero-sub { color: var(--text-secondary); font-size: 16px; max-width: 600px; margin: 0 auto 32px; }
-        .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-        .btn { font-family: var(--font-mono); font-size: 13.5px; padding: 12px 22px; border-radius: 7px; border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease; }
-        .btn-primary { background: var(--accent-amber); color: #1A1200; border-color: var(--accent-amber); font-weight: 600; }
-        .btn-primary:hover { background: #ffb946; }
-        .btn-ghost { color: var(--text-primary); background: transparent; }
-        .btn-ghost:hover { border-color: var(--accent-mint); color: var(--accent-mint); }
-
-        /* STATS */
-        .stats-bar {
+        /* BENTO KPI TELEMETRY STRIP */
+        .telemetry-strip {
+          margin-top: 36px;
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-          gap: 16px;
-          padding-bottom: 72px;
+          grid-template-columns: repeat(4, 1fr) 1.25fr;
+          gap: 14px;
+          align-items: stretch;
         }
-        .stat-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px 16px; text-align: center; }
-        .stat-value { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--accent-mint); }
-        .stat-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.03em; }
+        .telemetry-reveal { display: flex; }
+        .kpi-tile {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 18px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          width: 100%;
+        }
+        .kpi-value {
+          font-family: var(--font-display);
+          font-size: 28px;
+          font-weight: 700;
+          color: var(--accent-mint);
+          font-variant-numeric: tabular-nums;
+          line-height: 1.1;
+        }
+        .kpi-label {
+          font-family: var(--font-mono);
+          font-size: 11.5px;
+          color: var(--text-muted);
+          margin-top: 6px;
+        }
+        .compliance-tile {
+          background: var(--bg-panel-alt);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 16px 18px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          width: 100%;
+        }
+        .compliance-heading {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--accent-amber);
+        }
+        .compliance-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .compliance-tag {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          padding: 4px 9px;
+          border-radius: 5px;
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          color: var(--text-primary);
+        }
 
-        /* SECTION SHELL */
-        .section { padding: 84px 0; position: relative; z-index: 1; }
-        .section-eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-amber); margin-bottom: 10px; }
-        .section-title { font-family: var(--font-display); font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; margin: 0 0 40px; }
+        /* SECTIONS */
+        .section {
+          padding: 64px 0;
+          position: relative;
+          z-index: 1;
+          border-top: 1px solid rgba(43,49,96,0.45);
+        }
+        .section-head-row {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 24px;
+          margin-bottom: 28px;
+          flex-wrap: wrap;
+        }
+        .section-eyebrow {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--accent-amber);
+          margin-bottom: 6px;
+        }
+        .section-title {
+          font-family: var(--font-display);
+          font-size: clamp(24px, 3.2vw, 30px);
+          font-weight: 700;
+          margin: 0;
+        }
 
-        .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
         .reveal-visible { opacity: 1; transform: translateY(0); }
-        @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) {
+          .reveal { transition: none; opacity: 1; transform: none; }
+          .pulse-dot, .cursor { animation: none; }
+        }
 
-        /* SKILLS */
-        .skills-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-        .filter-chip { font-family: var(--font-mono); font-size: 12.5px; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease; }
-        .filter-chip.active { background: var(--accent-mint); color: #08211F; border-color: var(--accent-mint); font-weight: 600; }
-        .filter-chip:hover:not(.active) { border-color: var(--accent-mint); color: var(--accent-mint); }
-        .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-        .skill-tag { font-family: var(--font-mono); font-size: 12.5px; padding: 9px 14px; border-radius: 7px; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-primary); }
+        /* SKILLS 2x2 MATRIX */
+        .skills-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-chip {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          padding: 7px 13px;
+          border-radius: 20px;
+          border: 1px solid var(--border);
+          background: var(--bg-panel);
+          color: var(--text-secondary);
+          transition: all 0.16s ease;
+        }
+        .filter-chip:hover:not(.active) { border-color: var(--accent-mint); color: var(--text-primary); }
+        .filter-chip.active {
+          background: var(--accent-mint);
+          color: #08211F;
+          border-color: var(--accent-mint);
+          font-weight: 600;
+        }
+        .matrix-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 18px;
+          align-items: stretch;
+        }
+        .matrix-grid.single { grid-template-columns: 1fr; }
+        .matrix-reveal { display: flex; }
+        .matrix-card {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 22px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          width: 100%;
+        }
+        .matrix-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--border);
+        }
+        .matrix-title-group { display: flex; align-items: center; gap: 10px; }
+        .matrix-icon {
+          width: 30px;
+          height: 30px;
+          border-radius: 7px;
+          background: rgba(245,166,35,0.1);
+          border: 1px solid rgba(245,166,35,0.25);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--accent-amber);
+          flex-shrink: 0;
+        }
+        .matrix-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+        .matrix-badge {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--accent-mint);
+          background: rgba(78,205,196,0.08);
+          border: 1px solid rgba(78,205,196,0.25);
+          padding: 2px 8px;
+          border-radius: 4px;
+          white-space: nowrap;
+        }
+        .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          padding: 6px 11px;
+          border-radius: 6px;
+          background: var(--bg-panel-alt);
+          border: 1px solid var(--border);
+          color: var(--text-primary);
+        }
 
-        /* EXPERIENCE */
-        .exp-list { display: flex; flex-direction: column; gap: 20px; width: 100%; }
-        .exp-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px 26px; width: 100%; }
-        .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
-        .exp-role { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
-        .exp-company { color: var(--accent-amber); font-size: 14.5px; margin-top: 2px; }
-        .exp-meta { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12.5px; font-family: var(--font-mono); white-space: nowrap; }
-        .branch-tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent-mint); background: rgba(78,205,196,0.08); border: 1px solid rgba(78,205,196,0.3); border-radius: 5px; padding: 3px 8px; display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; }
-        .exp-bullets { margin: 16px 0 0; padding: 0; color: var(--text-secondary); font-size: 14.5px; display: flex; flex-direction: column; gap: 10px; }
-        .exp-bullet-item { position: relative; padding-left: 22px; line-height: 1.5; }
-        .bullet-dot { position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-mint); box-shadow: 0 0 8px rgba(78, 205, 196, 0.5); }
-        .exp-toggle { margin-top: 14px; background: none; border: none; color: var(--accent-mint); font-family: var(--font-mono); font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px; padding: 0; }
+        /* SPLIT-COLUMN EXPERIENCE */
+        .exp-stack { display: flex; flex-direction: column; gap: 22px; }
+        .exp-split-card {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          display: grid;
+          grid-template-columns: 320px 1fr;
+          overflow: hidden;
+        }
+        .exp-sidebar {
+          background: var(--bg-panel-alt);
+          border-right: 1px solid var(--border);
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 18px;
+        }
+        .exp-role {
+          font-family: var(--font-display);
+          font-size: 20px;
+          font-weight: 700;
+          line-height: 1.25;
+        }
+        .exp-company { color: var(--accent-amber); font-size: 15px; font-weight: 500; margin-top: 4px; }
+        .exp-meta {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--text-muted);
+          margin-top: 8px;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          flex-wrap: wrap;
+        }
+        .branch-tag {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--accent-mint);
+          background: rgba(78,205,196,0.08);
+          border: 1px solid rgba(78,205,196,0.3);
+          border-radius: 5px;
+          padding: 4px 9px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 12px;
+          width: fit-content;
+        }
+        .pinned-metrics { display: flex; flex-direction: column; gap: 8px; }
+        .pinned-label {
+          font-family: var(--font-mono);
+          font-size: 10.5px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--text-muted);
+        }
+        .impact-pill {
+          font-family: var(--font-mono);
+          font-size: 11.5px;
+          color: var(--accent-amber);
+          background: rgba(245,166,35,0.08);
+          border: 1px solid rgba(245,166,35,0.25);
+          border-radius: 5px;
+          padding: 5px 10px;
+        }
+        .exp-main { padding: 24px 28px; }
+        .exp-bullets {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          color: var(--text-secondary);
+          font-size: 14.5px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .exp-bullet-item { position: relative; padding-left: 20px; line-height: 1.55; }
+        .bullet-dot {
+          position: absolute;
+          left: 0;
+          top: 9px;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--accent-mint);
+          box-shadow: 0 0 8px rgba(78,205,196,0.45);
+        }
+        .exp-toggle {
+          margin-top: 16px;
+          background: none;
+          border: none;
+          color: var(--accent-mint);
+          font-family: var(--font-mono);
+          font-size: 12px;
+          padding: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+        }
         .exp-toggle:hover { color: var(--accent-amber); }
 
-        /* PROJECTS */
-        .projects-grid { 
-          display: grid; 
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); 
-          gap: 18px; 
+        /* PROJECTS & HACKATHONS */
+        .projects-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 18px;
+          align-items: stretch;
         }
-        .project-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-        .project-icon-wrap { width: 38px; height: 38px; border-radius: 8px; background: rgba(245,166,35,0.1); display: flex; align-items: center; justify-content: center; color: var(--accent-amber); }
-        .project-tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent-coral); text-transform: uppercase; letter-spacing: 0.05em; }
+        .stretch-reveal { display: flex; }
+        .project-card {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          width: 100%;
+        }
+        .project-icon-wrap {
+          width: 38px;
+          height: 38px;
+          border-radius: 8px;
+          background: rgba(245,166,35,0.1);
+          border: 1px solid rgba(245,166,35,0.25);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--accent-amber);
+        }
+        .project-tag {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--accent-coral);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
         .project-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
-        .project-desc { color: var(--text-secondary); font-size: 13.5px; }
+        .project-desc { color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; }
 
-        /* CERTIFICATIONS */
-        .certs-grid { 
-          display: grid; 
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); 
-          gap: 14px; 
+        /* CREDENTIALS: CERTS 3x3 + AWARDS & EDUCATION 2-COL */
+        .certs-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 14px;
+          align-items: stretch;
+          margin-bottom: 24px;
         }
-        .cert-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; gap: 12px; align-items: flex-start; }
-        .cert-icon { color: var(--accent-mint); flex-shrink: 0; margin-top: 2px; }
-        .cert-title { font-size: 14px; font-weight: 600; }
-        .cert-issuer { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+        .cert-card {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 16px 18px;
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+          width: 100%;
+        }
+        .item-icon {
+          width: 32px;
+          height: 32px;
+          border-radius: 7px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .item-icon.amber { background: rgba(245,166,35,0.12); color: var(--accent-amber); }
+        .item-icon.mint { background: rgba(78,205,196,0.12); color: var(--accent-mint); }
+        .item-tag {
+          font-family: var(--font-mono);
+          font-size: 10.5px;
+          color: var(--accent-coral);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 3px;
+        }
+        .item-title { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+        .item-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
 
-        /* CONTACT */
-        .contact-grid { 
-          display: grid; 
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); 
-          gap: 40px; 
+        .credentials-pair {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 18px;
+          align-items: stretch;
         }
-        .contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--text-secondary); font-size: 14.5px; word-break: break-all; }
-        a.contact-item { text-decoration: none; color: var(--text-secondary); transition: color 0.2s; }
+        .showcase-col {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 22px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          width: 100%;
+        }
+        .showcase-col-head { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+        .showcase-col-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 4px 0 0; }
+        .showcase-item {
+          background: var(--bg-panel-alt);
+          border: 1px solid var(--border);
+          border-radius: 9px;
+          padding: 14px 16px;
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+        }
+        .edu-card-inner {
+          flex-direction: column;
+          justify-content: space-between;
+          flex: 1;
+          gap: 14px;
+        }
+        .edu-top { display: flex; gap: 12px; align-items: flex-start; }
+        .edu-degree { font-family: var(--font-display); font-size: 17px; }
+        .edu-school { color: var(--text-secondary); margin-top: 6px; }
+        .edu-gpa {
+          display: inline-block;
+          padding: 4px 10px;
+          border-radius: 5px;
+          background: rgba(78,205,196,0.1);
+          border: 1px solid rgba(78,205,196,0.28);
+          color: var(--accent-mint);
+          font-family: var(--font-mono);
+          font-size: 12px;
+          font-weight: 500;
+        }
+
+        /* CONTACT CONSOLE */
+        .contact-console {
+          background: var(--bg-panel);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          overflow: hidden;
+        }
+        .console-body {
+          padding: 28px;
+          display: grid;
+          grid-template-columns: 0.9fr 1.1fr;
+          gap: 36px;
+          align-items: start;
+        }
+        .contact-intro { color: var(--text-secondary); font-size: 15px; margin: 0 0 22px; line-height: 1.6; }
+        .contact-list { display: flex; flex-direction: column; gap: 14px; }
+        .contact-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          color: var(--text-secondary);
+          font-size: 13.5px;
+          font-family: var(--font-mono);
+          word-break: normal;
+          overflow-wrap: anywhere;
+          transition: color 0.18s ease;
+        }
         a.contact-item:hover { color: var(--accent-amber); }
-        .contact-item .icon-wrap { width: 36px; height: 36px; border-radius: 8px; background: var(--bg-panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent-amber); flex-shrink: 0; }
-        .form-group { margin-bottom: 16px; }
-        .form-label { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
-        .form-input, .form-textarea { width: 100%; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--text-primary); font-family: var(--font-body); font-size: 14px; outline: none; transition: border-color 0.2s ease; }
+        .icon-wrap {
+          width: 36px;
+          height: 36px;
+          border-radius: 8px;
+          flex-shrink: 0;
+          background: var(--bg-panel-alt);
+          border: 1px solid var(--border);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--accent-amber);
+        }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .form-group { margin-bottom: 14px; }
+        .form-label {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--text-muted);
+          margin-bottom: 6px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+        .form-input, .form-textarea {
+          width: 100%;
+          background: var(--bg);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 11px 14px;
+          color: var(--text-primary);
+          font-family: var(--font-body);
+          font-size: 14px;
+          outline: none;
+          transition: border-color 0.18s ease;
+        }
+        .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
         .form-input:focus, .form-textarea:focus { border-color: var(--accent-mint); }
-        .form-textarea { resize: vertical; min-height: 110px; }
-        .submit-btn { width: 100%; justify-content: center; margin-top: 4px; }
-        .submit-note { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-mint); margin-top: 12px; display: flex; align-items: center; gap: 6px; }
+        .form-textarea { min-height: 110px; resize: vertical; }
+        .submit-btn { width: 100%; justify-content: center; }
+        .submit-note {
+          font-family: var(--font-mono);
+          font-size: 12.5px;
+          color: var(--accent-mint);
+          margin-top: 12px;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
 
         /* FOOTER */
-        .footer { border-top: 1px solid var(--border); padding: 30px 0; position: relative; z-index: 1; }
+        .footer { border-top: 1px solid var(--border); padding: 28px 0; position: relative; z-index: 1; }
         .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-        .footer-text { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
-        .footer-social { display: flex; gap: 14px; }
-        .footer-social a { color: var(--text-muted); transition: color 0.2s ease; }
+        .footer-text { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
+        .footer-social { display: flex; gap: 18px; color: var(--text-secondary); }
+        .footer-social a { transition: color 0.18s ease; display: inline-flex; }
         .footer-social a:hover { color: var(--accent-mint); }
 
         :focus-visible { outline: 2px solid var(--accent-mint); outline-offset: 2px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1080px) {
+          .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+          .compliance-reveal { grid-column: 1 / -1; }
+          .projects-grid, .certs-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 920px) {
+          .hero-split { grid-template-columns: 1fr; gap: 28px; }
+          .exp-split-card { grid-template-columns: 1fr; }
+          .exp-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+          .credentials-pair { grid-template-columns: 1fr; }
+          .console-body { grid-template-columns: 1fr; gap: 28px; padding: 22px; }
+        }
+        @media (max-width: 720px) {
+          .nav-links { display: none; }
+          .mobile-toggle { display: block; }
+          .matrix-grid, .projects-grid, .certs-grid, .form-row-2 { grid-template-columns: 1fr; }
+          .section { padding: 48px 0; }
+          .hero { padding: 36px 0 32px; }
+          .exp-main, .exp-sidebar { padding: 20px; }
+          .terminal-body { min-height: 200px; font-size: 12px; }
+          .contact-item { font-size: 12px; }
+        }
+        @media (max-width: 480px) {
+          .telemetry-strip { grid-template-columns: 1fr; }
+        }
       `}</style>
 
       <div className="bg-glow" />
 
       {/* NAV */}
       <nav className="navbar">
-        <div className="nav-inner">
-          <div className="nav-logo">
-            <Terminal size={16} />
-            {NAME.split(' ').map((n) => n[0]).join('')}<span className="dot">.</span>folio
-          </div>
+        <div className="container nav-inner">
+          <button className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <span className="prompt">&gt;_</span> AS<span className="dot">.</span>folio
+          </button>
           <div className="nav-links">
             {NAV_ITEMS.map((item) => (
               <button key={item.id} className="nav-link" onClick={() => handleNavClick(item.id)}>
@@ -647,93 +1289,60 @@ export default function Portfolio() {
         </div>
       </nav>
 
-      {/* HERO SECTION ISOLATED */}
+      {/* SPLIT EDITORIAL HERO + TELEMETRY */}
       <HeroSection />
 
-      {/* STATS */}
-      <div className="stats-bar">
-        {STATS.map((s, i) => (
-          <Reveal key={s.label} delay={i * 80}>
-            <div className="stat-card">
-              <div className="stat-value">{s.value}</div>
-              <div className="stat-label">{s.label}</div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* SKILLS */}
+      {/* SECURITY DOMAIN MATRIX */}
       <section className="section" id="skills">
-        <div className="section-inner">
+        <div className="container">
           <Reveal>
-            <div className="section-eyebrow">// stack.json</div>
-            <h2 className="section-title">Skills &amp; Tooling</h2>
-          </Reveal>
-          <Reveal delay={80}>
-            <div className="skills-filters">
-              {SKILL_CATEGORIES.map((cat) => {
-                const Icon = cat.icon;
-                return (
+            <div className="section-head-row">
+              <div>
+                <div className="section-eyebrow">// stack.json</div>
+                <h2 className="section-title">Security Domain Matrix</h2>
+              </div>
+              <div className="skills-filters" role="tablist" aria-label="Filter security domains">
+                <button
+                  role="tab"
+                  aria-selected={activeFilter === 'all'}
+                  className={`filter-chip ${activeFilter === 'all' ? 'active' : ''}`}
+                  onClick={() => setActiveFilter('all')}
+                >
+                  All ({SKILL_DOMAINS.length})
+                </button>
+                {SKILL_DOMAINS.map((domain) => (
                   <button
-                    key={cat.id}
-                    className={`filter-chip ${activeFilter === cat.id ? 'active' : ''}`}
-                    onClick={() => setActiveFilter(cat.id)}
+                    key={domain.id}
+                    role="tab"
+                    aria-selected={activeFilter === domain.id}
+                    className={`filter-chip ${activeFilter === domain.id ? 'active' : ''}`}
+                    onClick={() => setActiveFilter(domain.id)}
                   >
-                    <Icon size={13} /> {cat.label}
+                    {domain.label}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </Reveal>
-          <Reveal delay={140}>
-            <div className="skills-grid">
-              {filteredSkills.map((s) => (
-                <span key={s.name} className="skill-tag">{s.name}</span>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
-      {/* EXPERIENCE */}
-      <section className="section" id="experience">
-        <div className="section-inner">
-          <Reveal>
-            <div className="section-eyebrow">// deploy.log</div>
-            <h2 className="section-title">Experience</h2>
-          </Reveal>
-          <div className="exp-list">
-            {EXPERIENCE.map((job, i) => {
-              const isOpen = expanded.has(job.id);
-              const visibleBullets = isOpen ? job.bullets : job.bullets.slice(0, 2);
+          <div className={`matrix-grid ${filteredDomains.length === 1 ? 'single' : ''}`}>
+            {filteredDomains.map((domain, i) => {
+              const Icon = domain.icon;
               return (
-                <Reveal key={job.id} delay={i * 100}>
-                  <div className="exp-card">
-                    <div className="exp-header">
-                      <div>
-                        <div className="exp-role">{job.role}</div>
-                        <div className="exp-company">{job.company}</div>
+                <Reveal key={domain.id} delay={i * 60} className="matrix-reveal">
+                  <div className="matrix-card">
+                    <div className="matrix-header">
+                      <div className="matrix-title-group">
+                        <div className="matrix-icon"><Icon size={16} /></div>
+                        <div className="matrix-title">{domain.label}</div>
                       </div>
-                      <div className="exp-meta">
-                        <MapPin size={12} /> {job.location} &nbsp;·&nbsp; {job.period}
-                      </div>
+                      <span className="matrix-badge">{domain.skills.length} tools</span>
                     </div>
-                    <div className="branch-tag"><GitBranch size={11} /> {job.branch}</div>
-                    <div className="exp-bullets">
-                      {visibleBullets.map((b, bi) => (
-                        <Reveal key={bi} delay={bi * 100}>
-                          <div className="exp-bullet-item">
-                            <span className="bullet-dot" />
-                            <span>{b}</span>
-                          </div>
-                        </Reveal>
+                    <div className="skills-tags">
+                      {domain.skills.map((skill) => (
+                        <span key={skill} className="skill-tag">{skill}</span>
                       ))}
                     </div>
-                    {job.bullets.length > 2 && (
-                      <button className="exp-toggle" onClick={() => toggleExpand(job.id)}>
-                        {isOpen ? <>Collapse log <ChevronUp size={14} /></> : <>Show full log ({job.bullets.length - 2} more) <ChevronDown size={14} /></>}
-                      </button>
-                    )}
                   </div>
                 </Reveal>
               );
@@ -742,18 +1351,86 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <section className="section" id="projects">
-        <div className="section-inner">
+      {/* EXPERIENCE */}
+      <section className="section" id="experience">
+        <div className="container">
           <Reveal>
-            <div className="section-eyebrow">// builds</div>
-            <h2 className="section-title">Projects &amp; Hackathons</h2>
+            <div className="section-head-row">
+              <div>
+                <div className="section-eyebrow">// deploy.log</div>
+                <h2 className="section-title">Experience</h2>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="exp-stack">
+            {EXPERIENCE.map((job, i) => {
+              const isCollapsed = collapsed.has(job.id);
+              const visibleBullets = isCollapsed ? job.bullets.slice(0, 2) : job.bullets;
+              return (
+                <Reveal key={job.id} delay={i * 90}>
+                  <article className="exp-split-card">
+                    <div className="exp-sidebar">
+                      <div>
+                        <div className="exp-role">{job.role}</div>
+                        <div className="exp-company">{job.company}</div>
+                        <div className="exp-meta">
+                          <MapPin size={12} /> {job.period}, {job.location}
+                        </div>
+                        <div className="branch-tag">
+                          <GitBranch size={11} /> {job.branch}
+                        </div>
+                      </div>
+                      <div className="pinned-metrics">
+                        <span className="pinned-label">Pinned Impact</span>
+                        {job.impact.map((m) => (
+                          <span key={m} className="impact-pill">{m}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="exp-main">
+                      <ul className="exp-bullets">
+                        {visibleBullets.map((b, bi) => (
+                          <li key={bi} className="exp-bullet-item">
+                            <span className="bullet-dot" aria-hidden="true" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {job.bullets.length > 2 && (
+                        <button className="exp-toggle" onClick={() => toggleCollapse(job.id)}>
+                          {isCollapsed ? (
+                            <>Show full log ({job.bullets.length - 2} more) <ChevronDown size={14} /></>
+                          ) : (
+                            <>Collapse log ({job.bullets.length} entries) <ChevronUp size={14} /></>
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS & HACKATHONS */}
+      <section className="section" id="projects">
+        <div className="container">
+          <Reveal>
+            <div className="section-head-row">
+              <div>
+                <div className="section-eyebrow">// builds</div>
+                <h2 className="section-title">Projects &amp; Hackathons</h2>
+              </div>
+            </div>
           </Reveal>
           <div className="projects-grid">
             {PROJECTS.map((p, i) => {
               const Icon = p.icon;
               return (
-                <Reveal key={p.title} delay={i * 90}>
+                <Reveal key={p.title} delay={i * 70} className="stretch-reveal">
                   <div className="project-card">
                     <div className="project-icon-wrap"><Icon size={18} /></div>
                     <div className="project-tag">{p.tag}</div>
@@ -767,119 +1444,191 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* CERTIFICATIONS */}
-      <section className="section" id="certifications">
-        <div className="section-inner">
+      {/* CREDENTIALS: CERTIFICATIONS, AWARDS & EDUCATION */}
+      <section className="section" id="credentials">
+        <div className="container">
           <Reveal>
-            <div className="section-eyebrow">// badges</div>
-            <h2 className="section-title">Certifications</h2>
+            <div className="section-head-row">
+              <div>
+                <div className="section-eyebrow">// badges</div>
+                <h2 className="section-title">Certifications</h2>
+              </div>
+            </div>
           </Reveal>
           <div className="certs-grid">
             {CERTIFICATIONS.map((c, i) => (
-              <Reveal key={c.title} delay={i * 60}>
+              <Reveal key={c.title} delay={(i % 3) * 60} className="stretch-reveal">
                 <div className="cert-card">
-                  <Award size={18} className="cert-icon" />
+                  <div className="item-icon mint"><ShieldCheck size={16} /></div>
                   <div>
-                    <div className="cert-title">{c.title}</div>
-                    {c.issuer && <div className="cert-issuer">{c.issuer}</div>}
+                    <div className="item-title">{c.title}</div>
+                    {c.issuer && <div className="item-meta">{c.issuer}</div>}
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* CONTACT */}
-      <section className="section" id="contact">
-        <div className="section-inner">
-          <Reveal>
-            <div className="section-eyebrow">// send_message.sh</div>
-            <h2 className="section-title">Let's Talk</h2>
-          </Reveal>
-          <div className="contact-grid">
-            <Reveal delay={60}>
-              <div>
-                <p className="hero-sub" style={{ margin: '0 0 24px', textAlign: 'left' }}>
-                  Open to full-time opportunities where I can apply my expertise in Core Backend Engineering, secure Cloud DevSecOps, and AI integration. Reach out directly or drop a message.
-                </p>
-                <a className="contact-item" href="mailto:iamashu619@gmail.com">
-                  <span className="icon-wrap"><Mail size={16} /></span>
-                  iamashu619@gmail.com
-                </a>
-                <a className="contact-item" href="https://linkedin.com/in/ashutosh-surothia/" target="_blank" rel="noopener noreferrer">
-                  <span className="icon-wrap"><Linkedin size={16} /></span>
-                  linkedin.com/in/ashutosh-surothia/
-                </a>
-                <a className="contact-item" href="https://github.com/surothia007" target="_blank" rel="noopener noreferrer">
-                  <span className="icon-wrap"><Github size={16} /></span>
-                  github.com/surothia007
-                </a>
-                <div className="contact-item">
-                  <span className="icon-wrap"><MapPin size={16} /></span>
-                  {LOCATION}
+          <div className="credentials-pair">
+            <Reveal delay={60} className="stretch-reveal">
+              <div className="showcase-col">
+                <div className="showcase-col-head">
+                  <div className="section-eyebrow">// awards</div>
+                  <h2 className="showcase-col-title">Awards &amp; Honors</h2>
                 </div>
+                {AWARDS.map((a) => {
+                  const Icon = a.icon;
+                  return (
+                    <div key={a.title} className="showcase-item">
+                      <div className="item-icon amber"><Icon size={16} /></div>
+                      <div>
+                        <div className="item-tag">{a.tag}</div>
+                        <div className="item-title">{a.title}</div>
+                        {a.meta && <div className="item-meta">{a.meta}</div>}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </Reveal>
-            <Reveal delay={120}>
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <label className="form-label">Name</label>
-                  <input
-                    className="form-input"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Jane Doe"
-                    required
-                  />
+
+            <Reveal delay={120} className="stretch-reveal">
+              <div className="showcase-col">
+                <div className="showcase-col-head">
+                  <div className="section-eyebrow">// education</div>
+                  <h2 className="showcase-col-title">Education</h2>
                 </div>
-                <div className="form-group">
-                  <label className="form-label">Email</label>
-                  <input
-                    type="email"
-                    className="form-input"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="jane@company.com"
-                    required
-                  />
+                <div className="showcase-item edu-card-inner">
+                  <div className="edu-top">
+                    <div className="item-icon mint"><GraduationCap size={16} /></div>
+                    <div>
+                      <div className="item-title edu-degree">{EDUCATION.degree}</div>
+                      <div className="item-meta edu-school">{EDUCATION.school}</div>
+                      <div className="item-meta">{EDUCATION.meta}</div>
+                    </div>
+                  </div>
+                  <div>
+                    <span className="edu-gpa">{EDUCATION.score}</span>
+                  </div>
                 </div>
-                <div className="form-group">
-                  <label className="form-label">Message</label>
-                  <textarea
-                    className="form-textarea"
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Let's talk about..."
-                    required
-                  />
-                </div>
-                <button type="submit" className="btn btn-primary submit-btn" disabled={submitState === 'deploying'}>
-                  {submitState === 'idle' && <>Deploy Message <Send size={14} /></>}
-                  {submitState === 'deploying' && <>Deploying...</>}
-                  {submitState === 'done' && <>Deployed <CheckCircle2 size={14} /></>}
-                  {submitState === 'error' && <>Failed — Try Again</>}
-                </button>
-                {submitState === 'done' && (
-                  <div className="submit-note"><CheckCircle2 size={13} /> Message sent — I'll get back to you shortly.</div>
-                )}
-                {submitState === 'error' && (
-                  <div className="submit-note" style={{ color: 'var(--accent-coral)' }}>Something went wrong. Please email me directly.</div>
-                )}
-              </form>
+              </div>
             </Reveal>
           </div>
         </div>
       </section>
 
+      {/* CONTACT CONSOLE */}
+      <section className="section" id="contact">
+        <div className="container">
+          <Reveal>
+            <div className="section-head-row">
+              <div>
+                <div className="section-eyebrow">// send_message.sh</div>
+                <h2 className="section-title">Let's Talk</h2>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <div className="contact-console">
+              <div className="terminal-header">
+                <div className="terminal-dots">
+                  <span className="terminal-dot red" />
+                  <span className="terminal-dot amber" />
+                  <span className="terminal-dot green" />
+                  <span className="terminal-title">send_message.sh — bash</span>
+                </div>
+                <span className="terminal-badge">HTTPS</span>
+              </div>
+              <div className="console-body">
+                <div>
+                  <p className="contact-intro">
+                    Open to AppSec, Cloud Security, and DevSecOps engineering roles. Connect directly through any channel below or dispatch a message from the console.
+                  </p>
+                  <div className="contact-list">
+                    <a className="contact-item" href={`mailto:${EMAIL}`}>
+                      <span className="icon-wrap"><Mail size={16} /></span>
+                      {EMAIL}
+                    </a>
+                    <a className="contact-item" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                      <span className="icon-wrap"><Linkedin size={16} /></span>
+                      linkedin.com/in/ashutosh-surothia
+                    </a>
+                    <a className="contact-item" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                      <span className="icon-wrap"><Github size={16} /></span>
+                      github.com/surothia007
+                    </a>
+                    <div className="contact-item">
+                      <span className="icon-wrap"><MapPin size={16} /></span>
+                      {LOCATION}
+                    </div>
+                  </div>
+                </div>
+
+                <form onSubmit={handleSubmit}>
+                  <div className="form-row-2">
+                    <div className="form-group">
+                      <label className="form-label" htmlFor="contact-name">Name</label>
+                      <input
+                        id="contact-name"
+                        className="form-input"
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        placeholder="Alex Morgan"
+                        required
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label" htmlFor="contact-email">Email</label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        className="form-input"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        placeholder="alex@company.com"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="contact-message">Message</label>
+                    <textarea
+                      id="contact-message"
+                      className="form-textarea"
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      placeholder="Let's talk about AppSec, Cloud Security, or DevSecOps..."
+                      required
+                    />
+                  </div>
+                  <button type="submit" className="btn btn-primary submit-btn" disabled={submitState === 'deploying'}>
+                    {submitState === 'idle' && <>Deploy Message <Send size={14} /></>}
+                    {submitState === 'deploying' && <>Deploying...</>}
+                    {submitState === 'done' && <>Deployed <CheckCircle2 size={14} /></>}
+                    {submitState === 'error' && <>Failed — Try Again</>}
+                  </button>
+                  {submitState === 'done' && (
+                    <div className="submit-note"><CheckCircle2 size={13} /> Message sent — I'll get back to you shortly.</div>
+                  )}
+                  {submitState === 'error' && (
+                    <div className="submit-note" style={{ color: 'var(--accent-coral)' }}>Something went wrong. Please email me directly.</div>
+                  )}
+                </form>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* FOOTER */}
       <footer className="footer">
-        <div className="footer-inner">
-          <span className="footer-text">© 2026 {NAME} — built with React</span>
+        <div className="container footer-inner">
+          <span className="footer-text">© 2026 {NAME}</span>
           <div className="footer-social">
-            <a href="https://github.com/surothia007" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={16} /></a>
-            <a href="https://linkedin.com/in/ashutosh-surothia/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
-            <a href="mailto:iamashu619@gmail.com" aria-label="Email"><Mail size={16} /></a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={16} /></a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
+            <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail size={16} /></a>
           </div>
         </div>
       </footer>
