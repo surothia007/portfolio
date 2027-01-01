@@ -14,6 +14,7 @@ import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
 const NAME = 'Ashutosh Surothia';
 const LOCATION = 'Pune, India';
 const EMAIL = 'surothia.ashutosh@gmail.com';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/iamashu619@gmail.com';
 const LINKEDIN_URL = 'https://linkedin.com/in/ashutosh-surothia';
 const GITHUB_URL = 'https://github.com/surothia007';
 
@@ -462,7 +463,7 @@ export default function Portfolio() {
     if (!form.name || !form.email || !form.message) return;
     setSubmitState('deploying');
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
